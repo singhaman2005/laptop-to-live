@@ -1,5 +1,5 @@
 # This file IS the pipeline. GitHub reads it after every push to main.
-name: Pipeline
+name: Pipeline for Learning DevOps
 
 on:
   push:
