@@ -1,0 +1,51 @@
+# This file IS the pipeline. GitHub reads it after every push to main.
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: read
+
+# If two pushes arrive close together, finish one deploy before the next.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for mistakes
+        run: node pipeline/test.mjs
+
+  build:
+    name: Build
+    needs: test # only runs if the test passed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pack the files
+        run: node pipeline/build.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build # only runs if the build worked
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Send the package to the server
+        id: deployment
+        uses: actions/deploy-pages@v5

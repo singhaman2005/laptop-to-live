@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Laptop to live</title>
+  <meta name="description" content="See how a website travels from one laptop to everyone, through a deployment pipeline.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LIVE DEMO: change the words inside the h2 below, then commit. -->
+  <div class="message">
+    <h2>Hello, class! This is version one.</h2>
+  </div>
+
+  <header class="hero">
+    <nav aria-label="Main">
+      <strong>Laptop to live</strong>
+      <div>
+        <a href="#steps">The steps</a>
+        <a href="#devops">DevOps</a>
+        <a href="#real">Do it for real</a>
+      </div>
+    </nav>
+
+    <div class="intro">
+      <h1>How a website gets from one laptop to everyone</h1>
+      <p>Change the page on the laptop, push it, and watch the pipeline carry it to the live website.</p>
+    </div>
+
+    <div class="machine">
+      <section class="panel laptop" aria-labelledby="laptop-title">
+        <h3 id="laptop-title">Your laptop</h3>
+        <label for="headline">Headline</label>
+        <input id="headline" type="text" maxlength="28" value="Science fair on Friday" autocomplete="off">
+        <fieldset>
+          <legend>Background</legend>
+          <label><input type="radio" name="colour" id="colour-green" value="green"><span class="green">Green</span></label>
+          <label><input type="radio" name="colour" id="colour-orange" value="orange" checked><span class="orange">Orange</span></label>
+          <label><input type="radio" name="colour" id="colour-purple" value="purple"><span class="purple">Purple</span></label>
+        </fieldset>
+        <label class="switch"><input type="checkbox" id="bug"><span>Add a mistake to the code</span></label>
+        <pre id="code" aria-label="Your code"></pre>
+        <button id="push" type="button">Push my change</button>
+      </section>
+
+      <section class="panel live" aria-labelledby="live-title">
+        <h3 id="live-title">The live website</h3>
+        <div class="browser">
+          <div class="address">school.example</div>
+          <div class="page green" id="page">
+            <strong id="page-headline">Welcome to our school</strong>
+            <span>Everyone in the world sees this page.</span>
+          </div>
+        </div>
+        <p class="version"><span id="version">Version 1 is live</span><button id="rollback" type="button" disabled>Roll back</button></p>
+      </section>
+
+      <div class="pipe">
+        <ol id="stations">
+          <li><i></i><b>Commit</b></li>
+          <li><i></i><b>Test</b></li>
+          <li><i></i><b>Build</b></li>
+          <li><i></i><b>Deploy</b></li>
+        </ol>
+        <div class="capsule" id="capsule" aria-hidden="true"></div>
+        <p id="log" role="status">The pipeline is waiting for a change.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band" id="steps">
+      <h2>It works like a school magazine</h2>
+      <p class="lead">You would never print a magazine without checking it first. Websites follow the same four steps, except that a computer does them, in the same order, every single time.</p>
+      <ol class="steps">
+        <li>
+          <h3>Commit</h3>
+          <p>You save your change with a short note that says what you did and why.</p>
+          <p class="like">You hand in your article.</p>
+        </li>
+        <li>
+          <h3>Test</h3>
+          <p>The computer looks for mistakes. If it finds one, everything stops here.</p>
+          <p class="like">The teacher checks the spelling.</p>
+        </li>
+        <li>
+          <h3>Build</h3>
+          <p>All the files are gathered into one neat package, ready to send.</p>
+          <p class="like">The pages are printed and stapled.</p>
+        </li>
+        <li>
+          <h3>Deploy</h3>
+          <p>The package is copied to a server, a computer that is always switched on.</p>
+          <p class="like">Copies go out to every classroom.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band devops" id="devops">
+      <div>
+        <h2>DevOps means one team, not two</h2>
+        <p>Dev is short for development: the people who write the code. Ops is short for operations: the people who keep it running.</p>
+        <p>They used to work apart. Developers finished months of work and handed it over in one big, risky release. When it broke, each side blamed the other.</p>
+        <p>With DevOps, the same team writes the code, ships it and looks after it. Changes are small, the pipeline checks each one, and what the team learns goes into the next change.</p>
+      </div>
+      <svg viewBox="0 0 460 250" role="img" aria-label="A loop joining Dev (plan, code, build, test) and Ops (release, deploy, run, watch)">
+        <path class="dev" d="M230 125C195 75 165 32 118 32A93 93 0 0 0 118 218C165 218 195 175 230 125"/>
+        <path class="ops" d="M230 125C265 175 295 218 342 218A93 93 0 0 0 342 32C295 32 265 75 230 125"/>
+        <path class="arrow" d="M110 24l16 8-16 8M334 210l16 8-16 8"/>
+        <g text-anchor="middle">
+          <text class="big" x="116" y="92">Dev</text>
+          <text x="116" y="122">Plan</text><text x="116" y="145">Code</text><text x="116" y="168">Build, test</text>
+          <text class="big" x="344" y="92">Ops</text>
+          <text x="344" y="122">Deploy</text><text x="344" y="145">Run</text><text x="344" y="168">Watch, fix</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="band real" id="real">
+      <div>
+        <h2>This page has a real pipeline too</h2>
+        <p class="lead">The machine at the top is a model. The page you are reading is deployed by the real thing, on GitHub. Here is how to watch it work.</p>
+        <ol class="todo">
+          <li>Open <code>index.html</code> on GitHub and click the pencil.</li>
+          <li>Change the message at the very top of this page.</li>
+          <li>Click <b>Commit changes</b>.</li>
+          <li>Open the <b>Actions</b> tab and watch the three boxes turn green.</li>
+          <li>Refresh this page. The message and the version have changed.</li>
+        </ol>
+        <p><b>Now break it.</b> Delete one closing tag, such as <code>&lt;/h2&gt;</code>, and commit again. The test box turns red, nothing is deployed, and this page keeps working.</p>
+      </div>
+      <aside class="stamp" aria-labelledby="stamp-title">
+        <h3 id="stamp-title">The page you are reading now</h3>
+        <dl>
+          <dt>Version</dt><dd id="v-commit">Not deployed yet</dd>
+          <dt>Last change</dt><dd id="v-note">This copy is only on a laptop.</dd>
+          <dt>Built</dt><dd id="v-time">Waiting for its first push</dd>
+        </dl>
+        <p>The pipeline fills this in each time it builds the page.</p>
+      </aside>
+    </section>
+
+    <section class="band words" id="words">
+      <h2>Words worth knowing</h2>
+      <dl>
+        <div><dt>Repository</dt><dd>The folder that holds a project and remembers every change ever made to it.</dd></div>
+        <div><dt>Push</dt><dd>Sending your commits from your laptop to GitHub, so that others can see them.</dd></div>
+        <div><dt>Pipeline</dt><dd>The fixed list of steps that runs by itself after every push.</dd></div>
+        <div><dt>CI/CD</dt><dd>Continuous integration and continuous delivery: test every change, and always be ready to release it.</dd></div>
+        <div><dt>Server</dt><dd>A computer that stays on all day and sends the website to anyone who asks.</dd></div>
+        <div><dt>Rollback</dt><dd>Going back to the last version that worked while you fix the problem.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Laptop to live is a small teaching project. Every file is plain HTML, CSS and JavaScript, so open the code and look around.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
