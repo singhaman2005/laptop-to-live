@@ -7,7 +7,7 @@ on:
   workflow_dispatch: # adds a "Run workflow" button
 
 permissions:
-  contents: read
+  contents: write
 
 # If two pushes arrive close together, finish one deploy before the next.
 concurrency:
